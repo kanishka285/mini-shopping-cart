@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: shopping-cart-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: shopping-cart
+
+  template:
+    metadata:
+      labels:
+        app: shopping-cart
+
+    spec:
+      containers:
+        - name: shopping-cart
+          image: shopping-cart:k8s-v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
